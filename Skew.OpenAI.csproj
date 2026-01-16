@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <PackageId>Skew.OpenAI</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>SKEW</Authors>
+    <Company>SKEW</Company>
+    <Description>Drop-in replacement for OpenAI .NET client with telemetry and cost optimization</Description>
+    <PackageProjectUrl>https://skew.ai</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/skew-ai/openai-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>openai;skew;cost-optimization;telemetry;llm</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.AI.OpenAI" Version="1.0.0-beta.12" />
+    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
