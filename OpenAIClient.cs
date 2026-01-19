@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.AI.OpenAI;
 
-namespace Skew.OpenAI
+namespace langmesh.OpenAI
 {
     /// <summary>
-    /// SKEW-wrapped OpenAI client - Drop-in replacement
+    /// langmesh-wrapped OpenAI client - Drop-in replacement
     /// 
     /// Usage:
     /// <code>
@@ -19,7 +19,7 @@ namespace Skew.OpenAI
     /// using Azure.AI.OpenAI;
     /// 
     /// // After
-    /// using Skew.OpenAI;
+    /// using langmesh.OpenAI;
     /// 
     /// var client = new OpenAIClient(apiKey);
     /// // Works exactly the same!
@@ -27,13 +27,13 @@ namespace Skew.OpenAI
     /// </summary>
     public class OpenAIClient : Azure.AI.OpenAI.OpenAIClient
     {
-        private static readonly string SkewApiKey = Environment.GetEnvironmentVariable("SKEW_API_KEY") ?? "";
-        private static readonly string SkewTelemetryEndpoint = 
-            Environment.GetEnvironmentVariable("SKEW_TELEMETRY_ENDPOINT") ?? "https://api.skew.ai/v1/telemetry";
-        private static readonly bool SkewProxyEnabled = 
-            Environment.GetEnvironmentVariable("SKEW_PROXY_ENABLED")?.ToLower() == "true";
-        private static readonly string SkewBaseUrl = 
-            Environment.GetEnvironmentVariable("SKEW_BASE_URL") ?? "https://api.skew.ai/v1/openai";
+        private static readonly string langmeshApiKey = Environment.GetEnvironmentVariable("langmesh_API_KEY") ?? "";
+        private static readonly string langmeshTelemetryEndpoint = 
+            Environment.GetEnvironmentVariable("langmesh_TELEMETRY_ENDPOINT") ?? "https://api.langmesh.ai/v1/telemetry";
+        private static readonly bool langmeshProxyEnabled = 
+            Environment.GetEnvironmentVariable("langmesh_PROXY_ENABLED")?.ToLower() == "true";
+        private static readonly string langmeshBaseUrl = 
+            Environment.GetEnvironmentVariable("langmesh_BASE_URL") ?? "https://api.langmesh.ai/v1/openai";
 
         private readonly HttpClient _httpClient;
         private readonly List<TelemetryEvent> _telemetryBuffer;
@@ -45,7 +45,7 @@ namespace Skew.OpenAI
         {
             _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
             _telemetryBuffer = new List<TelemetryEvent>();
-            _telemetryEnabled = !string.IsNullOrEmpty(SkewApiKey);
+            _telemetryEnabled = !string.IsNullOrEmpty(langmeshApiKey);
 
             if (_telemetryEnabled)
             {
@@ -154,11 +154,11 @@ namespace Skew.OpenAI
                     var json = JsonSerializer.Serialize(payload);
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    var request = new HttpRequestMessage(HttpMethod.Post, SkewTelemetryEndpoint)
+                    var request = new HttpRequestMessage(HttpMethod.Post, langmeshTelemetryEndpoint)
                     {
                         Content = content
                     };
-                    request.Headers.Add("Authorization", $"Bearer {SkewApiKey}");
+                    request.Headers.Add("Authorization", $"Bearer {langmeshApiKey}");
 
                     await _httpClient.SendAsync(request);
                 }

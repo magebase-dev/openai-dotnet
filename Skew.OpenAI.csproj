@@ -2,16 +2,16 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <PackageId>Skew.OpenAI</PackageId>
+    <PackageId>langmesh.OpenAI</PackageId>
     <Version>1.0.0</Version>
-    <Authors>SKEW</Authors>
-    <Company>SKEW</Company>
+    <Authors>langmesh</Authors>
+    <Company>langmesh</Company>
     <Description>Drop-in replacement for OpenAI .NET client with telemetry and cost optimization</Description>
-    <PackageProjectUrl>https://skew.ai</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/skew-ai/openai-dotnet</RepositoryUrl>
+    <PackageProjectUrl>https://langmesh.ai</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/langmesh-ai/openai-dotnet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>openai;skew;cost-optimization;telemetry;llm</PackageTags>
+    <PackageTags>openai;langmesh;cost-optimization;telemetry;llm</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
